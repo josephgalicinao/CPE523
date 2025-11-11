@@ -1,0 +1,35 @@
+`timescale 1ns / 1ps
+
+module mean_filter #(parameter int W = 225)( 
+  input  logic [7:0] row0 [0:W-1],
+  input  logic [7:0] row1 [0:W-1],
+  input  logic [7:0] row2 [0:W-1],
+  output logic [7:0] row_out [0:W-1]
+);
+
+    always_comb begin
+        // 0 because do not include the border
+        row_out[0] = 8'd0;
+        row_out[W-1] = 8'd0;
+        
+        for (int col = 1; col < W-1; col++) begin
+            int acc;
+            acc = 0;
+            
+            acc += row0[col - 1];
+            acc += row0[col];
+            acc += row0[col + 1];
+            
+            acc += row1[col - 1];
+            acc += row1[col];
+            acc += row1[col + 1];
+            
+            acc += row2[col - 1];
+            acc += row2[col];
+            acc += row2[col + 1];
+            
+            acc /= 9;
+            row_out[col] = acc;
+        end
+    end
+endmodule
